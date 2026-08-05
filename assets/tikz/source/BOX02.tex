@@ -1,0 +1,41 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\definecolor{curveA}{HTML}{0E7490}
+\definecolor{curveB}{HTML}{DC2626}
+\definecolor{areaA}{HTML}{BAE6FD}
+\definecolor{areaB}{HTML}{FDE68A}
+\definecolor{accent}{HTML}{F97316}
+\definecolor{gridc}{HTML}{CBD5E1}
+\definecolor{textc}{HTML}{0F172A}
+\definecolor{good}{HTML}{16A34A}
+\definecolor{purple}{HTML}{7C3AED}
+\pgfplotsset{gameaxis/.style={
+ width=12.8cm,height=8.1cm,axis lines=middle,
+ axis line style={textc,-{Stealth[length=2.2mm]}},
+ tick style={textc},tick label style={font=\small,color=textc},
+ label style={font=\small,color=textc},title style={font=\bfseries\small,color=textc,yshift=1mm},
+ grid=both,minor tick num=1,major grid style={gridc,line width=.35pt},minor grid style={gridc!50,line width=.2pt},
+ clip=false,every axis plot/.append style={line cap=round,line join=round},
+ legend style={font=\scriptsize,draw=gridc,fill=white,at={(0.5,-0.16)},anchor=north,legend columns=-1}
+}}
+\begin{document}
+\def\h{2}
+\def\k{5}
+\def\xstar{2}
+\def\ystar{3}
+
+\begin{tikzpicture}
+\begin{axis}[gameaxis,xmin=-.5,xmax=5,ymin=-.5,ymax=6,xlabel={$x$},ylabel={$y$},title={Máximo de una cuadrática sobre un rectángulo}]
+\path[fill=areaA!55,draw=curveA,line width=1.1pt] (axis cs:0,0) rectangle (axis cs:4,3);
+\fill[purple] (axis cs:2,5) circle[radius=2.6pt] node[right,font=\small] {centro $(2,5)$};
+\fill[curveB] (axis cs:2,3) circle[radius=2.8pt] node[below right,font=\small] {óptimo $(2,3)$};
+\draw[accent,very thick,dashed,-{Stealth[length=3mm]}] (axis cs:2,5)--(axis cs:2,3);
+\end{axis}
+\end{tikzpicture}
+\end{document}

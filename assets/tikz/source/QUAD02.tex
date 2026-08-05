@@ -1,0 +1,40 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\definecolor{curveA}{HTML}{0E7490}
+\definecolor{curveB}{HTML}{DC2626}
+\definecolor{areaA}{HTML}{BAE6FD}
+\definecolor{areaB}{HTML}{FDE68A}
+\definecolor{accent}{HTML}{F97316}
+\definecolor{gridc}{HTML}{CBD5E1}
+\definecolor{textc}{HTML}{0F172A}
+\definecolor{good}{HTML}{16A34A}
+\definecolor{purple}{HTML}{7C3AED}
+\pgfplotsset{gameaxis/.style={
+ width=12.8cm,height=8.1cm,axis lines=middle,
+ axis line style={textc,-{Stealth[length=2.2mm]}},
+ tick style={textc},tick label style={font=\small,color=textc},
+ label style={font=\small,color=textc},title style={font=\bfseries\small,color=textc,yshift=1mm},
+ grid=both,minor tick num=1,major grid style={gridc,line width=.35pt},minor grid style={gridc!50,line width=.2pt},
+ clip=false,every axis plot/.append style={line cap=round,line join=round},
+ legend style={font=\scriptsize,draw=gridc,fill=white,at={(0.5,-0.16)},anchor=north,legend columns=-1}
+}}
+\begin{document}
+\def\h{-1}
+\def\k{2}
+
+\begin{tikzpicture}
+\begin{axis}[gameaxis,xmin=-4,xmax=2,ymin=-1,xmax=2,ymax=5,xlabel={$x$},ylabel={$y$},title={Curvas de nivel de una función estrictamente cóncava}]
+\addplot[curveA,very thick,domain=0:360,samples=220] ({-1+2.2*cos(x)},{2+1.4*sin(x)});
+\addplot[curveA!80,very thick,domain=0:360,samples=220] ({-1+1.45*cos(x)},{2+.92*sin(x)});
+\addplot[curveA!60,very thick,domain=0:360,samples=220] ({-1+.72*cos(x)},{2+.46*sin(x)});
+\fill[curveB] (axis cs:-1,2) circle[radius=2.6pt] node[above right,font=\small] {$(-1,2)$};
+\node[font=\scriptsize,fill=white,inner sep=2pt] at (axis cs:.3,4.15) {niveles mayores hacia el centro};
+\end{axis}
+\end{tikzpicture}
+\end{document}

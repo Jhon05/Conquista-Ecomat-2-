@@ -1,0 +1,49 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\definecolor{curveA}{HTML}{0E7490}
+\definecolor{curveB}{HTML}{DC2626}
+\definecolor{areaA}{HTML}{BAE6FD}
+\definecolor{areaB}{HTML}{FDE68A}
+\definecolor{accent}{HTML}{F97316}
+\definecolor{gridc}{HTML}{CBD5E1}
+\definecolor{textc}{HTML}{0F172A}
+\definecolor{good}{HTML}{16A34A}
+\definecolor{purple}{HTML}{7C3AED}
+\pgfplotsset{gameaxis/.style={
+ width=12.8cm,height=8.1cm,axis lines=middle,
+ axis line style={textc,-{Stealth[length=2.2mm]}},
+ tick style={textc},tick label style={font=\small,color=textc},
+ label style={font=\small,color=textc},title style={font=\bfseries\small,color=textc,yshift=1mm},
+ grid=both,minor tick num=1,major grid style={gridc,line width=.35pt},minor grid style={gridc!50,line width=.2pt},
+ clip=false,every axis plot/.append style={line cap=round,line join=round},
+ legend style={font=\scriptsize,draw=gridc,fill=white,at={(0.5,-0.16)},anchor=north,legend columns=-1}
+}}
+\begin{document}
+
+\begin{tikzpicture}[scale=.95]
+\node[font=\bfseries] at (2.2,4.7) {Conjunto A};
+\fill[areaA!75] plot[smooth cycle,tension=.75] coordinates {(0,1) (1.1,.1) (3.2,.2) (4.4,1.4) (4,3.5) (2.2,4) (.4,3)};
+\draw[curveA,line width=1.1pt] plot[smooth cycle,tension=.75] coordinates {(0,1) (1.1,.1) (3.2,.2) (4.4,1.4) (4,3.5) (2.2,4) (.4,3)};
+\coordinate (A) at (.8,1.3); \coordinate (B) at (3.6,3);
+\fill[curveB] (A) circle (2.4pt) node[below] {$x$};
+\fill[curveB] (B) circle (2.4pt) node[above] {$y$};
+\draw[accent,line width=1.5pt] (A)--(B);
+\begin{scope}[xshift=6.2cm]
+\node[font=\bfseries] at (2.2,4.7) {Conjunto B};
+\fill[areaB!70] plot[smooth cycle,tension=.58] coordinates {(0,1) (1,.1) (2.2,1.3) (3.3,.2) (4.5,1) (4,3.6) (2.2,2.5) (.4,3.7)};
+\draw[accent,line width=1.1pt] plot[smooth cycle,tension=.58] coordinates {(0,1) (1,.1) (2.2,1.3) (3.3,.2) (4.5,1) (4,3.6) (2.2,2.5) (.4,3.7)};
+\coordinate (C) at (.7,2.7); \coordinate (D) at (3.8,2.9);
+\fill[curveB] (C) circle (2.4pt) node[left] {$u$};
+\fill[curveB] (D) circle (2.4pt) node[right] {$v$};
+\draw[purple,line width=1.5pt] (C)--(D);
+\fill[white] (2.3,2.82) circle (5pt);
+\draw[curveB,line width=1pt] (2.3,2.82) circle (5pt);
+\end{scope}
+\end{tikzpicture}
+\end{document}

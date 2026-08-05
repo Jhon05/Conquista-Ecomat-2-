@@ -1,0 +1,39 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\definecolor{curveA}{HTML}{0E7490}
+\definecolor{curveB}{HTML}{DC2626}
+\definecolor{areaA}{HTML}{BAE6FD}
+\definecolor{areaB}{HTML}{FDE68A}
+\definecolor{accent}{HTML}{F97316}
+\definecolor{gridc}{HTML}{CBD5E1}
+\definecolor{textc}{HTML}{0F172A}
+\definecolor{good}{HTML}{16A34A}
+\definecolor{purple}{HTML}{7C3AED}
+\pgfplotsset{gameaxis/.style={
+ width=12.8cm,height=8.1cm,axis lines=middle,
+ axis line style={textc,-{Stealth[length=2.2mm]}},
+ tick style={textc},tick label style={font=\small,color=textc},
+ label style={font=\small,color=textc},title style={font=\bfseries\small,color=textc,yshift=1mm},
+ grid=both,minor tick num=1,major grid style={gridc,line width=.35pt},minor grid style={gridc!50,line width=.2pt},
+ clip=false,every axis plot/.append style={line cap=round,line join=round},
+ legend style={font=\scriptsize,draw=gridc,fill=white,at={(0.5,-0.16)},anchor=north,legend columns=-1}
+}}
+\begin{document}
+\def\a{3}
+\def\slope{1/6}
+
+\begin{tikzpicture}
+\begin{axis}[gameaxis,xmin=0,xmax=18,ymin=0,ymax=3.4,xlabel={$r$},ylabel={$x^*(r)$},title={Estática comparativa de $\max_x\{rx-3x^2\}$}]
+\addplot[curveA,very thick,domain=0:18]{x/6};
+\draw[accent,very thick,dashed] (axis cs:12,0)--(axis cs:12,2);
+\fill[curveB] (axis cs:12,2) circle[radius=2.6pt] node[above left,font=\small] {$x^*=2$};
+\node[font=\small,fill=white,inner sep=2pt] at (axis cs:11.5,3.05) {pendiente $\partial x^*/\partial r=1/6$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

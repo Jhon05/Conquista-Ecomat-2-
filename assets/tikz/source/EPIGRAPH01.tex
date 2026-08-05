@@ -1,0 +1,41 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning,decorations.pathreplacing}
+\definecolor{curveA}{HTML}{0E7490}
+\definecolor{curveB}{HTML}{DC2626}
+\definecolor{areaA}{HTML}{BAE6FD}
+\definecolor{areaB}{HTML}{FDE68A}
+\definecolor{accent}{HTML}{F97316}
+\definecolor{gridc}{HTML}{CBD5E1}
+\definecolor{textc}{HTML}{0F172A}
+\definecolor{good}{HTML}{16A34A}
+\definecolor{purple}{HTML}{7C3AED}
+\pgfplotsset{gameaxis/.style={
+ width=12.8cm,height=8.1cm,axis lines=middle,
+ axis line style={textc,-{Stealth[length=2.2mm]}},
+ tick style={textc},tick label style={font=\small,color=textc},
+ label style={font=\small,color=textc},title style={font=\bfseries\small,color=textc,yshift=1mm},
+ grid=both,minor tick num=1,major grid style={gridc,line width=.35pt},minor grid style={gridc!50,line width=.2pt},
+ clip=false,every axis plot/.append style={line cap=round,line join=round},
+ legend style={font=\scriptsize,draw=gridc,fill=white,at={(0.5,-0.16)},anchor=north,legend columns=-1}
+}}
+\begin{document}
+
+\begin{tikzpicture}
+\begin{axis}[gameaxis,xmin=-2.4,xmax=1.5,ymin=-9.5,ymax=3.2,xlabel={$x$},ylabel={$t$},title={Epígrafo de $f(x)=x^3$}]
+\addplot[name path=f,curveA,very thick,domain=-2.2:1.35,samples=260]{x^3};
+\path[name path=top] (axis cs:-2.2,3)--(axis cs:1.35,3);
+\addplot[areaA!60] fill between[of=f and top,soft clip={domain=-2.2:1.35}];
+\addplot[curveA,very thick,domain=-2.2:1.35,samples=260]{x^3};
+\fill[curveB] (axis cs:-2,-8) circle[radius=2.2pt] node[left,font=\scriptsize] {$A=(-2,-8)$};
+\fill[curveB] (axis cs:1,1) circle[radius=2.2pt] node[right,font=\scriptsize] {$B=(1,1)$};
+\draw[purple,very thick] (axis cs:-2,-8)--(axis cs:1,1);
+\fill[accent] (axis cs:-.5,-3.5) circle[radius=2.4pt] node[right,font=\scriptsize] {$M$ fuera del epígrafo};
+\end{axis}
+\end{tikzpicture}
+\end{document}
